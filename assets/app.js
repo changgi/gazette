@@ -251,9 +251,17 @@ function enFix(s) {
     live: "lives", omit: "omits", leave: "leaves", carry: "carries", involve: "involves",
     end: "ends", go: "goes", do: "does", offer: "offers", show: "shows", come: "comes",
   };
-  return s
+  s = s
     .replace(/\b1 (rows|notices|loans|collections|items)\b/g, (m, w) => `1 ${ONE[w]}`)
     .replace(/\b1 (row|notice|loan|collection|item) ([a-z]+)\b/g, (m, n, v) => `1 ${n} ${VERB[v] || v}`);
+  if (/\b1 (row|notice|loan|collection|item)\b/.test(s)) {
+    s = s.replace(/\bbut appear\b/g, "but appears")
+      .replace(/\bthey go out\b/g, "it goes out")
+      .replace(/\bthey start\b/g, "it starts")
+      .replace(/\btheir capacity\b/g, "its capacity")
+      .replace(/\btheir due date\b/g, "its due date");
+  }
+  return s;
 }
 
 function findingText(f) {
