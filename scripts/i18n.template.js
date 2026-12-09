@@ -359,6 +359,8 @@
   function start() {
     if (isEN) applyAll();
     buildSwitch();
+    /* 첫 페인트 전에 숨겨 둔 본문을 드러낸다 — 영문판 깜빡임 0 */
+    try { document.documentElement.setAttribute('data-i18n-done', '1'); } catch (e) {}
     if (!isEN) return;
     // dynamic content (React views, hub-nav, tab panels) — re-apply as it appears
     var pending = false;

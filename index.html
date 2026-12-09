@@ -32,6 +32,8 @@
   :focus-visible { outline: 2px solid #8a4b1f; outline-offset: 2px; }
   a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
   html { overflow-x: clip; }
+  /* 영문판은 번역이 끝나기 전까지 본문을 그리지 않는다 (깜빡임 0). 1.5초 뒤에는 무조건 드러낸다. */
+  html[lang="en"]:not([data-i18n-done]) body { visibility: hidden; }
 </style>
 <script id="lang-boot">
 /* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
@@ -46,6 +48,7 @@
     document.documentElement.lang = l;
     document.documentElement.setAttribute('data-lang', l);
     document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+    setTimeout(function () { document.documentElement.setAttribute('data-i18n-done', '1'); }, 1500);
   } catch (e) {}
 })();
 </script>
