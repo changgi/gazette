@@ -1113,8 +1113,10 @@ select.text-input { width: 118px; }
 
 /* English labels are longer: keep the filter group inside a 390px panel. */
 @media (max-width: 640px) {
-  .segmented { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .seg, .seg2 { padding: 0 10px; }
+  .panel__head { min-width: 0; }
+  .toolbar__right { margin-left: 0; min-width: 0; max-width: 100%; }
+  .segmented { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; }
+  .seg, .seg2 { padding: 0 10px; flex: 0 0 auto; }
 }
 
 /* ── 기한 지도 (가제트) ───────────────────────────────── */
