@@ -1,0 +1,16 @@
+{
+  "name": "gazette",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gazette — 공고·예고 대장의 유형별 법정 기간·게시 매체·의견 창구·마감일·근거·결과 공개를 여덟 신호로 판정하는 정적 도구 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

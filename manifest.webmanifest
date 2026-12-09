@@ -1,0 +1,22 @@
+{
+  "name": "gazette",
+  "short_name": "Gazette",
+  "description": "공고·예고 대장에서 법정 기간·게시 매체·의견 창구·마감일·결과 공개를 여덟 신호로 판정하고, 기간이 짧은 공고를 짚습니다.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#22304d",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
