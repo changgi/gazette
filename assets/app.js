@@ -243,10 +243,17 @@ function renderAxes(r) {
 
 function enFix(s) {
   if (!EN) return s;
+  const ONE = { rows: "row", notices: "notice", loans: "loan", collections: "collection", items: "item" };
+  const VERB = {
+    have: "has", are: "is", were: "was", lack: "lacks", run: "runs", appear: "appears",
+    close: "closes", publish: "publishes", reuse: "reuses", pass: "passes", need: "needs",
+    hold: "holds", record: "records", verify: "verifies", cost: "costs", miss: "misses",
+    live: "lives", omit: "omits", leave: "leaves", carry: "carries", involve: "involves",
+    end: "ends", go: "goes", do: "does", offer: "offers", show: "shows", come: "comes",
+  };
   return s
-    .replace(/\b1 rows\b/g, "1 row").replace(/\b1 row are\b/g, "1 row is")
-    .replace(/\b1 notices\b/g, "1 notice").replace(/\b1 notice are\b/g, "1 notice is")
-    .replace(/\b1 loans\b/g, "1 loan").replace(/\b1 loan are\b/g, "1 loan is");
+    .replace(/\b1 (rows|notices|loans|collections|items)\b/g, (m, w) => `1 ${ONE[w]}`)
+    .replace(/\b1 (row|notice|loan|collection|item) ([a-z]+)\b/g, (m, n, v) => `1 ${n} ${VERB[v] || v}`);
 }
 
 function findingText(f) {
