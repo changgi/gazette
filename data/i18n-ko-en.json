@@ -92,7 +92,7 @@
  "유형": "Type",
  "제목": "Title",
  "게시일": "Posted",
- "기준": "Bar",
+ "기준": "Min.",
  "04 — 할 일": "04 — To do",
  "이번에 고칠 세 가지": "Three things to fix now",
  "점수를 가장 많이 잃은 신호부터 정합니다. 고친 뒤 같은 대장을 다시 넣어 점수와 마감 지난 공고 수가 어떻게 움직이는지 남기세요.": "Ordered by the signal that lost the most points. After fixing, paste the same register again and note how the score and the count of closed notices moved.",

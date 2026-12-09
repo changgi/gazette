@@ -61,7 +61,7 @@
 "기간 미달": "period short",
 "기간은 게시일부터 센다": "The period starts on the posting date",
 "기간을 채웠나": "served its period",
-"기준": "Bar",
+"기준": "Min.",
 "기한": "Deadlines",
 "날짜 역전": "dates reversed",
 "낮음": "Low",

@@ -241,10 +241,18 @@ function renderAxes(r) {
   }
 }
 
+function enFix(s) {
+  if (!EN) return s;
+  return s
+    .replace(/\b1 rows\b/g, "1 row").replace(/\b1 row are\b/g, "1 row is")
+    .replace(/\b1 notices\b/g, "1 notice").replace(/\b1 notice are\b/g, "1 notice is")
+    .replace(/\b1 loans\b/g, "1 loan").replace(/\b1 loan are\b/g, "1 loan is");
+}
+
 function findingText(f) {
   const c = t.code[f.code] || { title: () => f.code, text: () => "" };
   const data = { ...f.data, type: EN ? (f.data.typeEn || f.data.type) : f.data.type, n: f.rows.length || f.data.n || 0 };
-  return { title: c.title(data), text: c.text(data) };
+  return { title: enFix(c.title(data)), text: enFix(c.text(data)) };
 }
 
 function renderFindings(r) {
